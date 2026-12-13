@@ -104,6 +104,32 @@ configure(loaderProjects) {
 		}
 	}
 
+	// Automated test runs must not take over the screen: open the game window without activating it
+	// (Minecraft 26.3+ uses SDL, which reads its hints from the environment). Manual runs are unaffected.
+	tasks.withType(JavaExec).configureEach { task ->
+		if (task.name == 'runClientGameTest' || rootProject.hasProperty('smokeTest')) {
+			task.environment('SDL_WINDOW_ACTIVATE_WHEN_SHOWN', '0')
+			task.environment('SDL_WINDOW_ACTIVATE_WHEN_RAISED', '0')
+		}
+	}
+
+	// Forge and NeoForge open their own early loading window first, which ignores the SDL hint above, so smoke
+	// test runs turn it off in the run folder's FML config.
+	if (rootProject.hasProperty('smokeTest') && loader != 'fabric') {
+		def prepare = tasks.register('prepareSmokeTestRun') {
+			def fml = rootProject.file("run/${loader}-${project.minecraft_version}/config/fml.toml")
+			outputs.upToDateWhen { false }
+			doLast {
+				fml.parentFile.mkdirs()
+				def text = fml.exists() ? fml.text : ''
+				fml.text = text =~ /earlyWindowControl\s*=/
+						? text.replaceAll(/earlyWindowControl\s*=\s*true/, 'earlyWindowControl = false')
+						: text + 'earlyWindowControl = false\n'
+			}
+		}
+		tasks.matching { it.name == 'runClient' }.configureEach { it.dependsOn prepare }
+	}
+
 	// Copy finished jars to /build/libs at the root for convenience.
 	tasks.register('collectJar', Copy) {
 		from tasks.named('jar')
@@ -242,11 +268,15 @@ configure(loaderProjects.findAll { it.name == 'neoforge' }) {
 		if (rootProject.hasProperty('withSodium') || rootProject.hasProperty('withIris')) {
 			runtimeOnly "maven.modrinth:sodium:${project.sodium_neoforge_version}"
 		}
-		if (rootProject.hasProperty('withIris')) {
-			if (!project.iris_neoforge_version) {
-				throw new GradleException("There is no Iris for NeoForge on Minecraft ${project.minecraft_version} yet")
-			}
+		if (rootProject.hasProperty('withIris') && project.iris_neoforge_version) {
 			runtimeOnly "maven.modrinth:iris:${project.iris_neoforge_version}"
+		}
+	}
+
+	// Fail only when a run actually asks for an Iris that doesn't exist for this version yet.
+	if (rootProject.hasProperty('withIris') && !project.iris_neoforge_version) {
+		tasks.matching { it.name == 'runClient' }.configureEach {
+			doFirst { throw new GradleException("There is no Iris for NeoForge on Minecraft ${project.minecraft_version} yet") }
 		}
 	}
 }

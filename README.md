@@ -21,7 +21,7 @@ see `src/main/java/penner/easing`).
 - **Small behaviour changes:**
   - Placing the first block in an empty section no longer makes that section animate.
   - With Sodium, `HORIZONTAL_SLIDE` and `HORIZONTAL_SLIDE_ALTERNATE` look the same.
-  - Iris can't use shader packs on Vulkan (an Iris limitation), but chunks still animate there.
+  - Iris before 1.12 can't use shader packs on Vulkan (an Iris limitation), but chunks still animate there.
 
 ## Building
 
