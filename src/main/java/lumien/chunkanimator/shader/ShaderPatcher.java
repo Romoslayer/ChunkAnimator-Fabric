@@ -28,8 +28,12 @@ public final class ShaderPatcher {
 
     // --- vanilla -----------------------------------------------------------------------------
 
+    /**
+     * Up to 26.3 the vertex position is the {@code Position} attribute; 26.4 decodes it from a buffer
+     * into {@code vertexData.position}.
+     */
     private static final Pattern VANILLA_POSITION = Pattern.compile(
-            "vec3\\s+pos\\s*=\\s*Position\\s*\\+\\s*\\(\\s*ChunkPosition\\s*-\\s*CameraBlockPos\\s*\\)\\s*\\+\\s*CameraOffset\\s*;");
+            "vec3\\s+pos\\s*=\\s*(Position|vertexData\\.position)\\s*\\+\\s*\\(\\s*ChunkPosition\\s*-\\s*CameraBlockPos\\s*\\)\\s*\\+\\s*CameraOffset\\s*;");
     private static final Pattern VANILLA_VISIBILITY_MIX = Pattern.compile("mix\\(\\s*1\\.0\\s*,\\s*ChunkVisibility\\s*,");
     private static final Pattern VANILLA_FRAGMENT_VISIBILITY = Pattern.compile("color\\s*,\\s*ChunkVisibility\\s*\\)");
     private static final Pattern VISIBILITY_DECLARATION = Pattern.compile("float\\s+ChunkVisibility\\s*;");
@@ -135,7 +139,7 @@ public final class ShaderPatcher {
 
         String patched = position.replaceFirst(Matcher.quoteReplacement(
                 "vec4 chunkanim_data = " + DECODE_CALL + ";\n"
-                + "    vec3 pos = Position + (ChunkPosition - CameraBlockPos) + CameraOffset + chunkanim_data.xyz;"));
+                + "    vec3 pos = " + position.group(1) + " + (ChunkPosition - CameraBlockPos) + CameraOffset + chunkanim_data.xyz;"));
         patched = VANILLA_VISIBILITY_MIX.matcher(patched).replaceAll(Matcher.quoteReplacement("mix(1.0, chunkanim_data.w,"));
         patched = insertBeforeMain(patched, VanillaShaderSource.DECODE_FUNCTION);
 

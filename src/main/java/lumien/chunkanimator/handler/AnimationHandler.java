@@ -1,5 +1,6 @@
 package lumien.chunkanimator.handler;
 
+import lumien.chunkanimator.compat.LevelHorizon;
 import lumien.chunkanimator.config.AnimationMode;
 import lumien.chunkanimator.config.ChunkAnimatorConfig;
 import lumien.chunkanimator.shader.ShaderPatcher;
@@ -79,7 +80,7 @@ public final class AnimationHandler {
         }
 
         AnimationMath.computeOffset(mode, ChunkAnimatorConfig.easingFunction(), Math.max(0L, elapsed), duration, y, facing,
-                level.getLevelData().getHorizonHeight(level), level.getMinY() + level.getHeight(), this.offset);
+                LevelHorizon.height(level), level.getMinY() + level.getHeight(), this.offset);
 
         return this.encode(x, y, z, visibility);
     }

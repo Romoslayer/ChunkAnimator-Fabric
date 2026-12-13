@@ -1,7 +1,7 @@
 # Chunk Animator
 
 An unofficial continuation of [Chunk Animator](https://github.com/Harleyoc1/ChunkAnimator) for Fabric, NeoForge and
-Forge on Minecraft 26.2 and 26.3. It isn't affiliated with or endorsed by the original authors. It's a small
+Forge on Minecraft 26.2, 26.3 and 26.4. It isn't affiliated with or endorsed by the original authors. It's a small
 client-side mod that animates chunks as they load, so they don't just pop in.
 
 ## Credits
@@ -13,7 +13,7 @@ see `src/main/java/penner/easing`).
 
 ## What's different from the original
 
-- **Fabric, NeoForge and Forge**, for Minecraft **26.2** and **26.3**.
+- **Fabric, NeoForge and Forge**, for Minecraft **26.2**, **26.3** and **26.4**.
 - **Sodium and Iris support** (Fabric and NeoForge). Chunks animate with Sodium, and with Iris shader packs too.
 - **Works with Minecraft's OpenGL and Vulkan renderers.**
 - **Settings** live in `config/chunkanimator.json`. You can change them from the mods list (NeoForge, Forge, or
@@ -32,7 +32,7 @@ Requires Java 25.
 ```
 
 Jars for every loader and Minecraft version are written to `build/libs/`, for example
-`ChunkAnimator-neoforge-1.5.0+mc26.3.jar`.
+`ChunkAnimator-neoforge-1.6.0+mc26.4.jar`.
 
 ## License
 

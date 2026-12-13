@@ -53,9 +53,13 @@ public final class SmokeTest implements Consumer<Minecraft> {
     private int timeout = 20 * 120;
 
     public SmokeTest() {
-        // Behave like a normal install. Development runs turn on Minecraft's IDE-only draw validation,
+        // Behave like a normal install. Up to 26.3, development runs turn on Minecraft's IDE-only draw validation,
         // which rejects Iris's shader-pack pipelines (Iris's vertex bindings array is shorter than it expects).
-        SharedConstants.IS_RUNNING_IN_IDE = false;
+        // 26.4 removed the flag along with that validation.
+        try {
+            SharedConstants.class.getField("IS_RUNNING_IN_IDE").setBoolean(null, false);
+        } catch (ReflectiveOperationException ignored) {
+        }
     }
 
     @Override

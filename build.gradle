@@ -243,6 +243,9 @@ configure(loaderProjects.findAll { it.name == 'neoforge' }) {
 			runtimeOnly "maven.modrinth:sodium:${project.sodium_neoforge_version}"
 		}
 		if (rootProject.hasProperty('withIris')) {
+			if (!project.iris_neoforge_version) {
+				throw new GradleException("There is no Iris for NeoForge on Minecraft ${project.minecraft_version} yet")
+			}
 			runtimeOnly "maven.modrinth:iris:${project.iris_neoforge_version}"
 		}
 	}

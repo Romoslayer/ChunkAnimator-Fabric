@@ -40,7 +40,7 @@ public final class SodiumCompat {
         float minY = -64F;
         if (level != null) {
             cameraY = (float) mc.gameRenderer.mainCamera().position().y;
-            horizon = (float) level.getLevelData().getHorizonHeight(level);
+            horizon = (float) LevelHorizon.height(level);
             minY = level.getMinY();
             maxY = level.getMinY() + level.getHeight();
         }

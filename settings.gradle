@@ -22,7 +22,7 @@ rootProject.name = 'ChunkAnimator'
 // One project per Minecraft version and mod loader, e.g. :mc26.3:neoforge.
 // Each compiles the shared code in /src, the version-specific code in /mc26.x/src
 // and the loader-specific code in /loader/<loader>/src.
-['26.2', '26.3'].each { mc ->
+['26.2', '26.3', '26.4'].each { mc ->
 	['fabric', 'neoforge', 'forge'].each { loader ->
 		// The folders only hold build output, so they are not in git; create them on demand.
 		file("mc${mc}/${loader}").mkdirs()

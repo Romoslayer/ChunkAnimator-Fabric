@@ -8,6 +8,7 @@ import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.suggestion.SuggestionProvider;
+import lumien.chunkanimator.compat.CommandSuggestions;
 import lumien.chunkanimator.config.AnimationMode;
 import lumien.chunkanimator.config.ChunkAnimatorConfig;
 import lumien.chunkanimator.config.EasingFunction;
@@ -85,11 +86,7 @@ public final class ChunkAnimatorCommand<S> {
     }
 
     private <E extends Enum<E>> SuggestionProvider<S> suggest(final E[] values) {
-        return (context, builder) -> {
-            final String remaining = builder.getRemaining().toUpperCase(Locale.ROOT);
-            Arrays.stream(values).map(Enum::name).filter(name -> name.startsWith(remaining)).forEach(builder::suggest);
-            return builder.buildFuture();
-        };
+        return CommandSuggestions.of(Arrays.stream(values).map(Enum::name).toList());
     }
 
     private <E extends Enum<E>> int setEnum(final CommandContext<S> context, final String argument,
