@@ -110,6 +110,10 @@ configure(loaderProjects) {
 		if (task.name == 'runClientGameTest' || rootProject.hasProperty('smokeTest')) {
 			task.environment('SDL_WINDOW_ACTIVATE_WHEN_SHOWN', '0')
 			task.environment('SDL_WINDOW_ACTIVATE_WHEN_RAISED', '0')
+			// No sound: OpenAL Soft's "null" backend plays to nowhere. Options (volumes) are left alone.
+			task.environment('ALSOFT_DRIVERS', 'null')
+			// Fabric Loader's "Incompatible mods" dialog takes focus and waits for a click; log the error instead.
+			if (loader == 'fabric') task.systemProperty('fabric.noGui', 'true')
 		}
 	}
 
